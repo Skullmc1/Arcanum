@@ -101,7 +101,7 @@ each extra block probed, only blocks the shovel is the preferred tool for, durab
 
 **Acrobatics:** fall XP 6 per heart of final damage taken (MONITOR, not cancelled); swim XP 0.2/block only while
 `isSwimming()`; fall damage −0.3 %/level (max 45 %), 150 negates falls ≤ 6 blocks; 50 +10 s breath
-(`maximum_air` via `Compat` or extra air ticks), 100 Dolphin's Grace while swimming.
+(`LivingEntity#setMaximumAir`, restored when the level drops), 100 Dolphin's Grace while swimming.
 **UI:** milestone titles (every 25 levels) per spec §7, popup separator spacing, unknown skill ids preserved on
 save, GUI fits nine skills.
 
