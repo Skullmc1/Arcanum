@@ -13,6 +13,10 @@ xp:
   logging-per-log: 6  # natural logs, wood, stems and hyphae cut with an axe
   farming-per-crop: 8 # fully grown crops, and melons/pumpkins that were not placed
   farming-per-breed: 25
+  monster-hunting-per-health: 2  # x the victim's max health; hostile mobs killed by a player, not from spawners
+  archery-per-hit: 10            # arrow hits on living non-player mobs (not armor stands or training dummies)
+  archery-per-10-blocks: 1       # extra XP per 10 blocks of distance
+  archery-distance-max: 10       # cap on the distance bonus
   mining:             # XP per block, keyed by Material name
     STONE: 1
     DEEPSLATE: 1
@@ -74,3 +78,15 @@ perks:
     double-yield-level: 150
     twins-level: 100
     twins-chance: 0.15
+  monster-hunting:
+    looting-1-level: 25    # virtual Looting, added to the weapon's own (not for equipment drops)
+    looting-2-level: 75
+    looting-3-level: 125
+    xp-bonus-per-step: 0.10  # vanilla XP from kills +10% ...
+    xp-bonus-step: 25        # ... per 25 levels
+  archery:
+    damage-per-level: 0.005  # arrow damage +0.5% per level
+    recover-level: 100
+    recover-chance: 0.2      # arrow returned to you when it hits a mob
+    free-shot-level: 150
+    free-shot-chance: 0.1    # the shot costs no arrow

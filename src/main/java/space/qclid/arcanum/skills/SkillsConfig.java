@@ -1,7 +1,9 @@
 package space.qclid.arcanum.skills;
 
 import org.bukkit.configuration.ConfigurationSection;
+import space.qclid.arcanum.skills.perk.ArcheryPerks;
 import space.qclid.arcanum.skills.perk.FarmingPerks;
+import space.qclid.arcanum.skills.perk.MonsterHuntingPerks;
 import space.qclid.arcanum.skills.perk.LoggingPerks;
 import space.qclid.arcanum.skills.perk.MiningPerks;
 import space.qclid.arcanum.skills.perk.RunningPerks;
@@ -33,6 +35,12 @@ public final class SkillsConfig {
     public final double farmingXpPerCrop;
     public final double farmingXpPerBreed;
     public final FarmingPerks farming;
+    public final double monsterXpPerHealth;
+    public final MonsterHuntingPerks monsterHunting;
+    public final double archeryXpPerHit;
+    public final double archeryXpPer10Blocks;
+    public final double archeryXpDistanceMax;
+    public final ArcheryPerks archery;
     public final Set<String> disabledWorlds;
     public final Set<SkillType> disabledSkills;
 
@@ -40,6 +48,8 @@ public final class SkillsConfig {
                          Map<String, Double> miningXp, RunningPerks running, MiningPerks mining,
                          double loggingXpPerLog, LoggingPerks logging, int loggingMaxLogs, int loggingRadius,
                          double farmingXpPerCrop, double farmingXpPerBreed, FarmingPerks farming,
+                         double monsterXpPerHealth, MonsterHuntingPerks monsterHunting,
+                         double archeryXpPerHit, double archeryXpPer10Blocks, double archeryXpDistanceMax, ArcheryPerks archery,
                          Set<String> disabledWorlds, Set<SkillType> disabledSkills) {
         this.curveA = curveA;
         this.curveP = curveP;
@@ -55,6 +65,12 @@ public final class SkillsConfig {
         this.farmingXpPerCrop = farmingXpPerCrop;
         this.farmingXpPerBreed = farmingXpPerBreed;
         this.farming = farming;
+        this.monsterXpPerHealth = monsterXpPerHealth;
+        this.monsterHunting = monsterHunting;
+        this.archeryXpPerHit = archeryXpPerHit;
+        this.archeryXpPer10Blocks = archeryXpPer10Blocks;
+        this.archeryXpDistanceMax = archeryXpDistanceMax;
+        this.archery = archery;
         this.disabledWorlds = disabledWorlds;
         this.disabledSkills = disabledSkills;
     }
@@ -119,6 +135,24 @@ public final class SkillsConfig {
                 s.getInt("perks.farming.double-yield-level", 150),
                 s.getInt("perks.farming.twins-level", 100),
                 s.getDouble("perks.farming.twins-chance", 0.15)),
+            Math.max(0.0, s.getDouble("xp.monster-hunting-per-health", 2.0)),
+            new MonsterHuntingPerks(
+                new int[]{
+                    s.getInt("perks.monster-hunting.looting-1-level", 25),
+                    s.getInt("perks.monster-hunting.looting-2-level", 75),
+                    s.getInt("perks.monster-hunting.looting-3-level", 125)},
+                s.getDouble("perks.monster-hunting.xp-bonus-per-step", 0.10),
+                s.getInt("perks.monster-hunting.xp-bonus-step", 25),
+                max),
+            Math.max(0.0, s.getDouble("xp.archery-per-hit", 10.0)),
+            Math.max(0.0, s.getDouble("xp.archery-per-10-blocks", 1.0)),
+            Math.max(0.0, s.getDouble("xp.archery-distance-max", 10.0)),
+            new ArcheryPerks(
+                s.getDouble("perks.archery.damage-per-level", 0.005),
+                s.getInt("perks.archery.recover-level", 100),
+                s.getDouble("perks.archery.recover-chance", 0.2),
+                s.getInt("perks.archery.free-shot-level", 150),
+                s.getDouble("perks.archery.free-shot-chance", 0.1)),
             new HashSet<>(s.getStringList("disabled-worlds")),
             disabled);
     }
