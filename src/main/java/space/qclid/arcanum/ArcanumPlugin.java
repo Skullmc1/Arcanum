@@ -51,6 +51,8 @@ public class ArcanumPlugin extends JavaPlugin {
         NewGadgetsFeature    newGadgetsFeature      = new NewGadgetsFeature(this);
         this.codexFeature = new CodexFeature(this, dataManager, newGadgetsFeature);
         codexFeature.setToolBreakHook(skillsFeature::onToolBreak);
+        codexFeature.setToolPlaceHook(skillsFeature::onToolPlace);
+        newGadgetsFeature.setToolPlaceHook(skillsFeature::onToolPlace);
 
         // passive listeners (no commands)
         new ServerPingFeature(this);

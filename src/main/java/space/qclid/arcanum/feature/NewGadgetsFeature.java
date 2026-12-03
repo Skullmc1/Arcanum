@@ -54,6 +54,13 @@ public class NewGadgetsFeature implements Listener {
     public final ItemStack nullSpear;
     public final ItemStack wormhole;
 
+    private java.util.function.Consumer<Block> toolPlaceHook = block -> {};
+
+    /** Told about each block a gadget has just placed itself. */
+    public void setToolPlaceHook(java.util.function.Consumer<Block> hook) {
+        this.toolPlaceHook = hook;
+    }
+
     public NewGadgetsFeature(JavaPlugin plugin) {
         this.plugin = plugin;
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
@@ -293,6 +300,7 @@ public class NewGadgetsFeature implements Listener {
         }
 
         target.setType(heldType);
+        toolPlaceHook.accept(target);
         tempBlocks.put(loc, player.getUniqueId());
         player.playSound(loc, Sound.BLOCK_STONE_PLACE, 0.5f, 1f);
 

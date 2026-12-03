@@ -32,6 +32,7 @@ public final class SkillsFeature {
     private final SkillManager manager;
     private final ToolSpeedService toolSpeed;
     private final MiningSkill mining;
+    private final PlacedBlockTracker tracker = new PlacedBlockTracker();
     private final List<Skill> skills = new ArrayList<>();
 
     public SkillsFeature(JavaPlugin plugin) {
@@ -43,7 +44,6 @@ public final class SkillsFeature {
         SkillCurve curve = new SkillCurve(config.curveA, config.curveP, config.maxLevel);
         this.manager = new SkillManager(plugin, config, curve);
 
-        PlacedBlockTracker tracker = new PlacedBlockTracker();
         this.toolSpeed = new ToolSpeedService(manager);
 
         skills.add(new RunningSkill(manager, config));
@@ -66,6 +66,11 @@ public final class SkillsFeature {
     /** A block a rune or drill is about to remove itself (no un-cancelled break event reaches the skills). */
     public void onToolBreak(Player player, Block block) {
         mining.recordBreak(player, block);
+    }
+
+    /** A block a wand or gadget placed for a player (no place event is fired for it). */
+    public void onToolPlace(Block block) {
+        tracker.markPlaced(block);
     }
 
     /** Starts the 5-tick sampler and the 5-minute autosave. */

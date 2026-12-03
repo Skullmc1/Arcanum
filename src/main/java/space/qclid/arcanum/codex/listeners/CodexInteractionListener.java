@@ -52,6 +52,13 @@ public class CodexInteractionListener implements Listener {
 
     private java.util.function.BiConsumer<Player, Block> toolBreakHook = (player, block) -> {};
 
+    private java.util.function.Consumer<Block> toolPlaceHook = block -> {};
+
+    /** Told about each block a wand has just placed itself. */
+    public void setToolPlaceHook(java.util.function.Consumer<Block> hook) {
+        this.toolPlaceHook = hook;
+    }
+
     /** Told about each block a rune or drill is about to remove itself. */
     public void setToolBreakHook(java.util.function.BiConsumer<Player, Block> hook) {
         this.toolBreakHook = hook;
@@ -842,6 +849,7 @@ public class CodexInteractionListener implements Listener {
                         if (current.getType() == Material.AIR || current.getType() == Material.CAVE_AIR || current.getType() == Material.WATER) {
                             if (takeFromInventory(player, type)) {
                                 current.setType(type);
+                                toolPlaceHook.accept(current);
                                 placed++;
                             } else {
                                 break;

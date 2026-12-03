@@ -40,9 +40,12 @@ public final class PlacedBlockTracker implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
-        Block block = event.getBlockPlaced();
-        if (!isTrackedType(block.getType())) return;
-        add(block);
+        markPlaced(event.getBlockPlaced());
+    }
+
+    /** Remembers a player-placed block if a skill rewards its type. For items that place blocks without a place event. */
+    public void markPlaced(Block block) {
+        if (isTrackedType(block.getType())) add(block);
     }
 
     /** @return true (and forgets the block) if a player placed this block. */

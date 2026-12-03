@@ -54,6 +54,11 @@ public class CodexFeature {
     private final java.util.Map<java.util.UUID, String> activeMachine = new java.util.HashMap<>();
     private final java.util.Map<java.util.UUID, org.bukkit.inventory.ItemStack[]> lastVoidedItems = new java.util.HashMap<>();
 
+    /** Forwards blocks placed by wands, so other systems know they are not natural. */
+    public void setToolPlaceHook(java.util.function.Consumer<org.bukkit.block.Block> hook) {
+        codexInteractionListener.setToolPlaceHook(hook);
+    }
+
     /** Forwards blocks removed by runes and drills, so other systems can count them. */
     public void setToolBreakHook(java.util.function.BiConsumer<org.bukkit.entity.Player, org.bukkit.block.Block> hook) {
         codexInteractionListener.setToolBreakHook(hook);
