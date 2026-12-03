@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import org.bukkit.plugin.java.JavaPlugin;
 import space.qclid.arcanum.codex.CodexFeature;
 import space.qclid.arcanum.data.DataManager;
+import space.qclid.arcanum.skills.SkillsFeature;
 import space.qclid.arcanum.feature.*;
 
 /**
@@ -35,6 +36,8 @@ public class ArcanumPlugin extends JavaPlugin {
         UpdateFeature        updateFeature        = new UpdateFeature(this);
         getServer().getPluginManager().registerEvents(updateFeature, this);
         ActionBarFeature     actionBarFeature      = new ActionBarFeature(this, dataManager, updateFeature);
+        SkillsFeature        skillsFeature         = new SkillsFeature(this);
+        actionBarFeature.setSkillPopup(skillsFeature::popupFor);
         NavigationFeature    navigationFeature     = new NavigationFeature(dataManager);
         WaypointFeature      waypointFeature       = new WaypointFeature(dataManager);
         DestinationFeature   destinationFeature    = new DestinationFeature(dataManager);
@@ -66,6 +69,7 @@ public class ArcanumPlugin extends JavaPlugin {
             linkedChestFeature  .registerCommands(commands);
             deathInventoryFeature.registerCommands(commands);
             codexFeature        .registerCommands(commands);
+            skillsFeature       .registerCommands(commands);
         });
 
         // ── Schedulers ────────────────────────────────────────────────────────
@@ -80,18 +84,23 @@ public class ArcanumPlugin extends JavaPlugin {
         getServer().getGlobalRegionScheduler().runAtFixedRate(this,
             task -> updateFeature.checkForUpdates(null, true), 1L, UPDATE_CHECK_INTERVAL);
 
+        skillsFeature.start();
+
         // Store as fields for onDisable access
         this.dataManager    = dataManager;
         this.updateFeature  = updateFeature;
+        this.skillsFeature  = skillsFeature;
     }
 
     // Held purely so onDisable can call save/shutdown
     private DataManager    dataManager;
     private UpdateFeature  updateFeature;
     private CodexFeature   codexFeature;
+    private SkillsFeature  skillsFeature;
 
     @Override
     public void onDisable() {
+        if (skillsFeature != null) skillsFeature.shutdown();
         if (dataManager   != null) dataManager.save();
         if (updateFeature != null) updateFeature.onShutdown();
         if (codexFeature  != null) codexFeature.getManager().save();
