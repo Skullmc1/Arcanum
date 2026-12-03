@@ -11,6 +11,8 @@ disabled-skills: []   # skill ids, e.g. [fishing]
 xp:
   running-per-block: 0.3
   logging-per-log: 6  # natural logs, wood, stems and hyphae cut with an axe
+  farming-per-crop: 8 # fully grown crops, and melons/pumpkins that were not placed
+  farming-per-breed: 25
   mining:             # XP per block, keyed by Material name
     STONE: 1
     DEEPSLATE: 1
@@ -63,3 +65,12 @@ perks:
     bonus-log-level: 100
     bonus-log-chance: 0.25
     replant-level: 150     # plants a sapling on the stump
+  farming:
+    harvest-level: 25      # right-click a grown crop (empty hand or hoe) to harvest and replant
+    extra-drop-level: 50
+    extra-drop-chance: 0.25
+    area-3x3-level: 75     # with a hoe
+    area-5x5-level: 150
+    double-yield-level: 150
+    twins-level: 100
+    twins-chance: 0.15

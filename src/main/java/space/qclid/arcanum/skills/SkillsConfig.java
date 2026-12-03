@@ -1,6 +1,7 @@
 package space.qclid.arcanum.skills;
 
 import org.bukkit.configuration.ConfigurationSection;
+import space.qclid.arcanum.skills.perk.FarmingPerks;
 import space.qclid.arcanum.skills.perk.LoggingPerks;
 import space.qclid.arcanum.skills.perk.MiningPerks;
 import space.qclid.arcanum.skills.perk.RunningPerks;
@@ -29,12 +30,16 @@ public final class SkillsConfig {
     public final LoggingPerks logging;
     public final int loggingMaxLogs;
     public final int loggingRadius;
+    public final double farmingXpPerCrop;
+    public final double farmingXpPerBreed;
+    public final FarmingPerks farming;
     public final Set<String> disabledWorlds;
     public final Set<SkillType> disabledSkills;
 
     private SkillsConfig(double curveA, double curveP, int maxLevel, double runningXpPerBlock,
                          Map<String, Double> miningXp, RunningPerks running, MiningPerks mining,
                          double loggingXpPerLog, LoggingPerks logging, int loggingMaxLogs, int loggingRadius,
+                         double farmingXpPerCrop, double farmingXpPerBreed, FarmingPerks farming,
                          Set<String> disabledWorlds, Set<SkillType> disabledSkills) {
         this.curveA = curveA;
         this.curveP = curveP;
@@ -47,6 +52,9 @@ public final class SkillsConfig {
         this.logging = logging;
         this.loggingMaxLogs = loggingMaxLogs;
         this.loggingRadius = loggingRadius;
+        this.farmingXpPerCrop = farmingXpPerCrop;
+        this.farmingXpPerBreed = farmingXpPerBreed;
+        this.farming = farming;
         this.disabledWorlds = disabledWorlds;
         this.disabledSkills = disabledSkills;
     }
@@ -100,6 +108,17 @@ public final class SkillsConfig {
                 s.getInt("perks.logging.replant-level", 150)),
             Math.max(1, Math.min(1024, s.getInt("perks.logging.max-logs", 256))),
             Math.max(1, Math.min(32, s.getInt("perks.logging.radius", 8))),
+            Math.max(0.0, s.getDouble("xp.farming-per-crop", 8.0)),
+            Math.max(0.0, s.getDouble("xp.farming-per-breed", 25.0)),
+            new FarmingPerks(
+                s.getInt("perks.farming.harvest-level", 25),
+                s.getInt("perks.farming.extra-drop-level", 50),
+                s.getDouble("perks.farming.extra-drop-chance", 0.25),
+                s.getInt("perks.farming.area-3x3-level", 75),
+                s.getInt("perks.farming.area-5x5-level", 150),
+                s.getInt("perks.farming.double-yield-level", 150),
+                s.getInt("perks.farming.twins-level", 100),
+                s.getDouble("perks.farming.twins-chance", 0.15)),
             new HashSet<>(s.getStringList("disabled-worlds")),
             disabled);
     }

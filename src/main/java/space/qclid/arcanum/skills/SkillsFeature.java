@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import space.qclid.arcanum.skills.gui.SkillsGui;
 import space.qclid.arcanum.skills.gui.SkillsGuiListener;
+import space.qclid.arcanum.skills.skill.FarmingSkill;
 import space.qclid.arcanum.skills.skill.LoggingSkill;
 import space.qclid.arcanum.skills.skill.MiningSkill;
 import space.qclid.arcanum.skills.skill.RunningSkill;
@@ -53,6 +54,7 @@ public final class SkillsFeature {
         skills.add(mining);
         this.logging = new LoggingSkill(plugin, manager, config, tracker);
         skills.add(logging);
+        skills.add(new FarmingSkill(manager, config, tracker));
         toolSpeed.register(SkillType.MINING, MiningSkill::isPickaxe, config.mining::breakSpeedBonus);
         toolSpeed.register(SkillType.LOGGING, LoggingSkill::isAxe, config.logging::breakSpeedBonus);
 
