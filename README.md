@@ -86,7 +86,7 @@ The full item reference lives in [docs/README.md](docs/README.md); the items tha
 
 ## Updates
 
-Arcanum checks the [GitHub Releases](https://github.com/Skullmc1/Arcanum/releases) page periodically. When a newer version is published it downloads the jar and applies it on the next server restart. You can also trigger a check yourself with `/arcanum update`.
+Arcanum checks the [GitHub Releases](https://github.com/Skullmc1/Arcanum/releases) page periodically. When a newer version is published it downloads the jar and applies it on the next server restart. You can also trigger a check yourself with `/arcanum update`. Admins are told in game when an update is waiting for a restart, and a newer release replaces an older pending one. Local builds (versioned `<base>-dev`) are never auto-updated.
 
 Every push to `main` is built by GitHub Actions and published as a release named `v<base>.<build>`.
 

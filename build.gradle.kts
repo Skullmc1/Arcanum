@@ -4,9 +4,9 @@ plugins {
 }
 
 group = "space.qclid"
-// Local builds are "<base>"; CI passes -PbuildNumber=N, giving "<base>.N" (see .github/workflows/release.yml).
+// Local builds are "<base>-dev" (the updater leaves these alone); CI passes -PbuildNumber=N, giving "<base>.N" (see .github/workflows/release.yml).
 val baseVersion = "1.12"
-version = (findProperty("buildNumber") as String?)?.let { "$baseVersion.$it" } ?: baseVersion
+version = (findProperty("buildNumber") as String?)?.let { "$baseVersion.$it" } ?: "$baseVersion-dev"
 
 repositories {
     mavenCentral()

@@ -33,6 +33,7 @@ public class ArcanumPlugin extends JavaPlugin {
 
         // ── Features (Listener subclasses self-register in their constructors) ─
         UpdateFeature        updateFeature        = new UpdateFeature(this);
+        getServer().getPluginManager().registerEvents(updateFeature, this);
         ActionBarFeature     actionBarFeature      = new ActionBarFeature(this, dataManager, updateFeature);
         NavigationFeature    navigationFeature     = new NavigationFeature(dataManager);
         WaypointFeature      waypointFeature       = new WaypointFeature(dataManager);
