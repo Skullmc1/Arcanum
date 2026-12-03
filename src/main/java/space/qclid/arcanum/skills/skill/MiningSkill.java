@@ -80,7 +80,8 @@ public final class MiningSkill implements Skill {
         return true;
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    // MONITOR although it changes drops: it spawns items, so it must only run once no plugin can cancel any more.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
