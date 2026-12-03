@@ -2,7 +2,6 @@ package space.qclid.arcanum.skills.skill;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Tag;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -113,7 +112,7 @@ public final class LoggingSkill implements Skill {
 
         for (Pos p : tree.subList(1, tree.size())) {
             ItemStack tool = player.getInventory().getItemInMainHand();
-            if (!isAxe(tool.getType()) || aboutToBreak(tool)) break;
+            if (!isAxe(tool.getType()) || !safeToDamage(tool)) break;
             Block log = world.getBlockAt(p.x(), p.y(), p.z());
             Material logType = log.getType();
             if (!family.equals(LogFamily.of(logType.name()))) continue;
@@ -130,20 +129,15 @@ public final class LoggingSkill implements Skill {
     }
 
     private static boolean isNaturalLeaf(Block block) {
-        Material type = block.getType();
-        if (Tag.LEAVES.isTagged(type)) {
-            return !(block.getBlockData() instanceof Leaves leaves) || !leaves.isPersistent();
-        }
-        return Tag.WART_BLOCKS.isTagged(type) || type == Material.SHROOMLIGHT;
+        if (!LogFamily.isLeafLike(block.getType().name())) return false;
+        return !(block.getBlockData() instanceof Leaves leaves) || !leaves.isPersistent();
     }
 
-    /** True when one more point of damage would break the tool. */
-    private static boolean aboutToBreak(ItemStack tool) {
-        int max = tool.getType().getMaxDurability();
-        if (max <= 0) return false;
+    /** One more point of damage is safe, keeping a point for the game's own damage for the log being cut. */
+    private static boolean safeToDamage(ItemStack tool) {
         ItemMeta meta = tool.getItemMeta();
-        if (meta == null || meta.isUnbreakable() || !(meta instanceof Damageable d)) return false;
-        return d.getDamage() >= max - 1;
+        if (meta == null || meta.isUnbreakable() || !(meta instanceof Damageable d)) return true;
+        return LogFamily.safeToDamage(d.getDamage(), tool.getType().getMaxDurability(), 1);
     }
 
     private static void maybeBonusLog(Location at, Material type, double chance) {
@@ -157,9 +151,7 @@ public final class LoggingSkill implements Skill {
         plugin.getServer().getRegionScheduler().runDelayed(plugin, stump.getLocation(), task -> {
             if (!stump.getType().isAir()) return;
             Material soil = stump.getRelative(BlockFace.DOWN).getType();
-            boolean fungus = sapling.name().endsWith("_FUNGUS");
-            boolean ok = fungus ? soil.name().endsWith("_NYLIUM") : Tag.DIRT.isTagged(soil);
-            if (ok) stump.setType(sapling);
+            if (LogFamily.canGrowOn(sapling.name(), soil.name())) stump.setType(sapling);
         }, 2L);
     }
 }
