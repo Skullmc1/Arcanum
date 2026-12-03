@@ -30,6 +30,11 @@ public final class Crops {
         return GOURDS.containsKey(block);
     }
 
+    /** A sweet berry bush: XP when picked or broken fully ripe; vanilla already handles picking. */
+    public static boolean isBerryBush(String block) {
+        return "SWEET_BERRY_BUSH".equals(block);
+    }
+
     public static String seed(String block) {
         String[] v = REPLANTABLE.get(block);
         return v == null ? null : v[0];

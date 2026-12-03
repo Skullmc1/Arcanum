@@ -28,6 +28,15 @@ class CropsTest {
     }
 
     @Test
+    void berryBushGivesXpButIsNotReplantedOrBoosted() {
+        assertTrue(Crops.isBerryBush("SWEET_BERRY_BUSH"));
+        assertFalse(Crops.isReplantable("SWEET_BERRY_BUSH"));
+        assertFalse(Crops.isGourd("SWEET_BERRY_BUSH"));
+        assertNull(Crops.product("SWEET_BERRY_BUSH"));
+        assertFalse(Crops.isBerryBush("WHEAT"));
+    }
+
+    @Test
     void otherBlocksAreNotCrops() {
         assertFalse(Crops.isReplantable("CARVED_PUMPKIN"));
         assertFalse(Crops.isGourd("CARVED_PUMPKIN"));

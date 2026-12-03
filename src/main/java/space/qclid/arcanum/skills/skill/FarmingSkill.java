@@ -13,6 +13,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityBreedEvent;
+import org.bukkit.event.player.PlayerHarvestBlockEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -81,6 +82,10 @@ public final class FarmingSkill implements Skill {
         if (!active(player)) return;
         Block block = event.getBlock();
         String name = block.getType().name();
+        if (Crops.isBerryBush(name)) {
+            if (isMature(block)) manager.addXp(player, SkillType.FARMING, config.farmingXpPerCrop);
+            return;
+        }
         if (Crops.isGourd(name)) {
             if (tracker.consumeIfPlaced(block)) return;
         } else if (!Crops.isReplantable(name) || !isMature(block)) {
@@ -169,6 +174,17 @@ public final class FarmingSkill implements Skill {
         for (ItemStack item : items) {
             if (item.getAmount() > 0 && !item.getType().isAir()) block.getWorld().dropItemNaturally(at, item);
         }
+    }
+
+    /** Vanilla right-click picking of a ripe sweet berry bush (fired before the bush is set back to age 1). */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onHarvest(PlayerHarvestBlockEvent event) {
+        manager.guard(SkillType.FARMING, () -> {
+            Block block = event.getHarvestedBlock();
+            if (Crops.isBerryBush(block.getType().name()) && isMature(block) && active(event.getPlayer())) {
+                manager.addXp(event.getPlayer(), SkillType.FARMING, config.farmingXpPerCrop);
+            }
+        });
     }
 
     // ── Breeding ──────────────────────────────────────────────────────────────
