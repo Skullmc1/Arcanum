@@ -1256,6 +1256,7 @@ public class CodexInteractionListener implements Listener {
             for (Block log : logs) {
                 if (log.getType() == blockType) {
                     java.util.Collection<ItemStack> logDrops = log.getDrops(item, player);
+                    if (!alreadyCancelled) toolBreakHook.accept(player, log);
                     log.setType(Material.AIR);
                     damageTool(player, item, 1);
 

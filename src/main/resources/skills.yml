@@ -10,6 +10,7 @@ disabled-skills: []   # skill ids, e.g. [fishing]
 
 xp:
   running-per-block: 0.3
+  logging-per-log: 6  # natural logs, wood, stems and hyphae cut with an axe
   mining:             # XP per block, keyed by Material name
     STONE: 1
     DEEPSLATE: 1
@@ -53,3 +54,12 @@ perks:
     max-efficiency: 6
     fortune-levels: [50, 100, 150]
     smelt-level: 150
+  logging:
+    efficiency-every: 25
+    max-efficiency: 6
+    fell-level: 50         # break a log (not sneaking) to fell the whole tree
+    max-logs: 256
+    radius: 8              # blocks from the first log, horizontally
+    bonus-log-level: 100
+    bonus-log-chance: 0.25
+    replant-level: 150     # plants a sapling on the stump

@@ -47,6 +47,10 @@ public final class RunningSkill implements Skill {
 
     @Override
     public void tick(Player player) {
+        manager.guard(SkillType.RUNNING, () -> sample(player));
+    }
+
+    private void sample(Player player) {
         UUID id = player.getUniqueId();
         Location now = player.getLocation();
         Location prev = lastLocation.put(id, now.clone());

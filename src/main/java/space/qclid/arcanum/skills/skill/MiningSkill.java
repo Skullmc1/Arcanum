@@ -9,6 +9,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
+import space.qclid.arcanum.skills.BlockProbe;
 import space.qclid.arcanum.skills.PlacedBlockTracker;
 import space.qclid.arcanum.skills.Skill;
 import space.qclid.arcanum.skills.SkillManager;
@@ -83,6 +84,11 @@ public final class MiningSkill implements Skill {
     // MONITOR although it changes drops: it spawns items, so it must only run once no plugin can cancel any more.
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
+        if (!BlockProbe.isPrimary(event)) return;
+        manager.guard(SkillType.MINING, () -> handle(event));
+    }
+
+    private void handle(BlockBreakEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
         if (!recordBreak(player, block) || !isOre(block.getType())) return;

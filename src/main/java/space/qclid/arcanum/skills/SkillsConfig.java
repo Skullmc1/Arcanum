@@ -1,6 +1,7 @@
 package space.qclid.arcanum.skills;
 
 import org.bukkit.configuration.ConfigurationSection;
+import space.qclid.arcanum.skills.perk.LoggingPerks;
 import space.qclid.arcanum.skills.perk.MiningPerks;
 import space.qclid.arcanum.skills.perk.RunningPerks;
 
@@ -24,11 +25,16 @@ public final class SkillsConfig {
     public final Map<String, Double> miningXp;
     public final RunningPerks running;
     public final MiningPerks mining;
+    public final double loggingXpPerLog;
+    public final LoggingPerks logging;
+    public final int loggingMaxLogs;
+    public final int loggingRadius;
     public final Set<String> disabledWorlds;
     public final Set<SkillType> disabledSkills;
 
     private SkillsConfig(double curveA, double curveP, int maxLevel, double runningXpPerBlock,
                          Map<String, Double> miningXp, RunningPerks running, MiningPerks mining,
+                         double loggingXpPerLog, LoggingPerks logging, int loggingMaxLogs, int loggingRadius,
                          Set<String> disabledWorlds, Set<SkillType> disabledSkills) {
         this.curveA = curveA;
         this.curveP = curveP;
@@ -37,6 +43,10 @@ public final class SkillsConfig {
         this.miningXp = miningXp;
         this.running = running;
         this.mining = mining;
+        this.loggingXpPerLog = loggingXpPerLog;
+        this.logging = logging;
+        this.loggingMaxLogs = loggingMaxLogs;
+        this.loggingRadius = loggingRadius;
         this.disabledWorlds = disabledWorlds;
         this.disabledSkills = disabledSkills;
     }
@@ -80,6 +90,16 @@ public final class SkillsConfig {
                 s.getInt("perks.mining.max-efficiency", 6),
                 fortune,
                 s.getInt("perks.mining.smelt-level", 150)),
+            Math.max(0.0, s.getDouble("xp.logging-per-log", 6.0)),
+            new LoggingPerks(
+                s.getInt("perks.logging.efficiency-every", 25),
+                s.getInt("perks.logging.max-efficiency", 6),
+                s.getInt("perks.logging.fell-level", 50),
+                s.getInt("perks.logging.bonus-log-level", 100),
+                s.getDouble("perks.logging.bonus-log-chance", 0.25),
+                s.getInt("perks.logging.replant-level", 150)),
+            Math.max(1, Math.min(1024, s.getInt("perks.logging.max-logs", 256))),
+            Math.max(1, Math.min(32, s.getInt("perks.logging.radius", 8))),
             new HashSet<>(s.getStringList("disabled-worlds")),
             disabled);
     }

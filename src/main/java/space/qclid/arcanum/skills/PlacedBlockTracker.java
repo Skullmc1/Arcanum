@@ -48,6 +48,17 @@ public final class PlacedBlockTracker implements Listener {
         if (isTrackedType(block.getType())) add(block);
     }
 
+    /** @return true if a player placed this block (without forgetting it). */
+    public boolean isPlaced(Block block) {
+        long[] stored = block.getChunk().getPersistentDataContainer().get(KEY, PersistentDataType.LONG_ARRAY);
+        if (stored == null) return false;
+        long packed = PackedPos.pack(block.getX(), block.getY(), block.getZ());
+        for (long l : stored) {
+            if (l == packed) return true;
+        }
+        return false;
+    }
+
     /** @return true (and forgets the block) if a player placed this block. */
     public boolean consumeIfPlaced(Block block) {
         Chunk chunk = block.getChunk();

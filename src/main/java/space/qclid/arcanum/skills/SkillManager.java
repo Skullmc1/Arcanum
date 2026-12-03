@@ -38,6 +38,7 @@ public final class SkillManager {
     private final Set<UUID> dirty = new HashSet<>();
     private final Map<UUID, Map<SkillType, Double>> carry = new HashMap<>();
     private final Map<UUID, Popup> popups = new HashMap<>();
+    private final ErrorLimiter errors = new ErrorLimiter(60_000, System::currentTimeMillis);
 
     public SkillManager(JavaPlugin plugin, SkillsConfig config, SkillCurve curve) {
         this.plugin = plugin;
@@ -47,6 +48,17 @@ public final class SkillManager {
     }
 
     public SkillCurve curve() { return curve; }
+
+    /** Runs a perk handler; a failure is logged (at most once a minute per skill) instead of breaking the event. */
+    public void guard(SkillType type, Runnable action) {
+        try {
+            action.run();
+        } catch (RuntimeException e) {
+            if (errors.shouldLog(type.id())) {
+                plugin.getLogger().log(java.util.logging.Level.WARNING, "Skill " + type.id() + " failed", e);
+            }
+        }
+    }
 
     public boolean isEnabled(SkillType type) {
         return !config.disabledSkills.contains(type);

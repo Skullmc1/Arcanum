@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import space.qclid.arcanum.skills.gui.SkillsGui;
 import space.qclid.arcanum.skills.gui.SkillsGuiListener;
+import space.qclid.arcanum.skills.skill.LoggingSkill;
 import space.qclid.arcanum.skills.skill.MiningSkill;
 import space.qclid.arcanum.skills.skill.RunningSkill;
 
@@ -32,6 +33,7 @@ public final class SkillsFeature {
     private final SkillManager manager;
     private final ToolSpeedService toolSpeed;
     private final MiningSkill mining;
+    private final LoggingSkill logging;
     private final PlacedBlockTracker tracker = new PlacedBlockTracker();
     private final List<Skill> skills = new ArrayList<>();
 
@@ -49,7 +51,10 @@ public final class SkillsFeature {
         skills.add(new RunningSkill(manager, config));
         this.mining = new MiningSkill(manager, config, tracker);
         skills.add(mining);
+        this.logging = new LoggingSkill(plugin, manager, config, tracker);
+        skills.add(logging);
         toolSpeed.register(SkillType.MINING, MiningSkill::isPickaxe, config.mining::breakSpeedBonus);
+        toolSpeed.register(SkillType.LOGGING, LoggingSkill::isAxe, config.logging::breakSpeedBonus);
 
         var pm = plugin.getServer().getPluginManager();
         pm.registerEvents(tracker, plugin);
@@ -65,7 +70,9 @@ public final class SkillsFeature {
 
     /** A block a rune or drill is about to remove itself (no un-cancelled break event reaches the skills). */
     public void onToolBreak(Player player, Block block) {
-        mining.recordBreak(player, block);
+        var tool = player.getInventory().getItemInMainHand().getType();
+        if (MiningSkill.isPickaxe(tool)) mining.recordBreak(player, block);
+        else if (LoggingSkill.isAxe(tool)) logging.recordBreak(player, block);
     }
 
     /** A block a wand or gadget placed for a player (no place event is fired for it). */
