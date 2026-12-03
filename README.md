@@ -26,7 +26,7 @@
 - **Multiblock machinery**: Arcana Table, Heavy Forge, Upgrade Table, Block Duplicator, Blood Altar and more.
 - **Death Chest**: your items are kept in a physical chest with a Wither Skeleton Skull where you died.
 - **Quality of life**: linked chest, hats, ping, shared position, MOTD day counter, and halved duration for repeated harmful potion effects.
-- **Skills**: XP-based skills with perks up to level 150. Running (Speed while sprinting) and Mining (faster mining, virtual Fortune, instant ore smelting) are available now, with more to come. Open `/skills` to see your progress.
+- **Skills**: XP-based skills with perks up to level 150. Running (Speed while sprinting), Mining (faster mining, virtual Fortune, instant ore smelting) and Logging (faster chopping, tree felling, bonus logs, sapling replanting) are available now, with more to come. Open `/skills` to see your progress.
 - **Auto-updater**: pulls the newest build from GitHub Releases.
 
 <img src="readme%20media/divider.svg" alt="" width="100%">
