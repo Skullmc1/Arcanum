@@ -512,7 +512,7 @@ public class CodexInteractionListener implements Listener {
         if (!event.getAction().name().contains("RIGHT")) return;
 
         // Grappling Hook & Web Slingers
-        if (itemId.startsWith("explorer.grappling_hook.") || itemId.startsWith("explorer.tools.web_slinger.")) {
+        if (itemId.startsWith("explorer.grappling_hook.") || itemId.startsWith("explorer.tools.web_slinger")) {
             Block target = event.getClickedBlock();
             if (target != null) {
                 String targetName = target.getType().name();
@@ -523,51 +523,12 @@ public class CodexInteractionListener implements Listener {
             }
 
             event.setCancelled(true);
-            if (player.hasCooldown(Material.LEAD)) return;
+            boolean slinger = itemId.startsWith("explorer.tools.web_slinger");
+            if (!slinger && player.hasCooldown(Material.LEAD)) return;
 
-            double range = 10.0;
-            if (itemId.endsWith("diamond")) range = 25.0;
-            else if (itemId.endsWith("netherite")) range = 50.0;
-
-            // Shoot projectile
-            Snowball snowball = player.launchProjectile(Snowball.class);
-            setMetadata(snowball, plugin, "grapple_range", range);
-            setMetadata(snowball, plugin, "grapple_owner", player.getUniqueId().toString());
-            if (itemId.startsWith("explorer.tools.web_slinger.")) {
-                setMetadata(snowball, plugin, "web_slinger_projectile", true);
-            }
-
-            // Spawn invisible leash ArmorStand as the visual wire anchor
-            ArmorStand stand = player.getWorld().spawn(player.getEyeLocation(), ArmorStand.class, s -> {
-                s.setInvisible(true);
-                s.setMarker(true);
-                s.setGravity(false);
-                s.setSilent(true);
-                s.setPersistent(false);
-            });
-            stand.setLeashHolder(player);
-
-            setCooldown(player, Material.LEAD, 80); // 4 s cooldown
-            player.playSound(player.getLocation(), Sound.ENTITY_ARROW_SHOOT, 1f, 1.2f);
-
-            final Snowball finalSnowball = snowball;
-            final ArmorStand finalStand = stand;
-            final double finalRange = range;
-
-            plugin.getServer().getGlobalRegionScheduler().runAtFixedRate(plugin, t -> {
-                if (!finalSnowball.isValid() || finalSnowball.isDead() || !finalStand.isValid() || !player.isOnline()) {
-                    t.cancel();
-                    if (finalStand.isValid()) finalStand.remove();
-                    return;
-                }
-                finalStand.teleport(finalSnowball.getLocation());
-                if (player.getLocation().distance(finalSnowball.getLocation()) > finalRange) {
-                    t.cancel();
-                    finalSnowball.remove();
-                    if (finalStand.isValid()) finalStand.remove();
-                    player.playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, 0.5f, 1.5f);
-                }
-            }, 1L, 1L);
+            double range = GrappleHook.rangeFor(itemId);
+            if (!slinger) setCooldown(player, Material.LEAD, 40); // 2 s cooldown; Web Slinger has none
+            GrappleHook.fire(plugin, player, range, slinger);
             return;
         }
 

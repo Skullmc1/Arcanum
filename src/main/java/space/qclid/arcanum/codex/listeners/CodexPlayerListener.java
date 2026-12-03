@@ -344,6 +344,10 @@ public class CodexPlayerListener implements Listener {
     public void onEntityDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
         if (event.getCause() == org.bukkit.event.entity.EntityDamageEvent.DamageCause.FALL) {
+            if (GrappleHook.hasFallProtection(player)) {
+                event.setCancelled(true);
+                return;
+            }
             ItemStack boots = player.getInventory().getBoots();
             if (arcaneItems.isCustomItem(boots, "explorer.gadgets.slime_boots")) {
                 event.setCancelled(true);

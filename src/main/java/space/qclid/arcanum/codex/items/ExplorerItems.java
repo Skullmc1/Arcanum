@@ -32,9 +32,7 @@ public class ExplorerItems {
     public final ItemStack flippersItem;
     public final ItemStack buildersWandItem;
     public final ItemStack webberItem;
-    public final ItemStack ironWebSlingerItem;
-    public final ItemStack diamondWebSlingerItem;
-    public final ItemStack netheriteWebSlingerItem;
+    public final ItemStack webSlingerItem;
     public final ItemStack canteenItem;
     public final ItemStack fluteItem;
     public final ItemStack drillItem;
@@ -63,14 +61,12 @@ public class ExplorerItems {
         // Populate cached items by delegating to sub-modules
         this.heavyForgeItem = tools.createHeavyForgeItem();
         this.waypointCompassItem = tools.createWaypointCompass();
-        this.ironGrappleItem = tools.createGrapplingHook("Iron", space.qclid.arcanum.util.TextUtil.C_GRAY, 10.0, "explorer.grappling_hook.iron");
-        this.diamondGrappleItem = tools.createGrapplingHook("Diamond", "<#55FFFF>", 25.0, "explorer.grappling_hook.diamond");
-        this.netheriteGrappleItem = tools.createGrapplingHook("Netherite", space.qclid.arcanum.util.TextUtil.C_PURPLE, 50.0, "explorer.grappling_hook.netherite");
+        this.ironGrappleItem = tools.createGrapplingHook("Iron", space.qclid.arcanum.util.TextUtil.C_GRAY, 30.0, "explorer.grappling_hook.iron");
+        this.diamondGrappleItem = tools.createGrapplingHook("Diamond", "<#55FFFF>", 45.0, "explorer.grappling_hook.diamond");
+        this.netheriteGrappleItem = tools.createGrapplingHook("Netherite", space.qclid.arcanum.util.TextUtil.C_PURPLE, 60.0, "explorer.grappling_hook.netherite");
         this.buildersWandItem = tools.createBuildersWand();
         this.webberItem = tools.createWebber();
-        this.ironWebSlingerItem = tools.createWebSlingerItem("Iron", space.qclid.arcanum.util.TextUtil.C_GRAY, 10.0, "explorer.tools.web_slinger.iron");
-        this.diamondWebSlingerItem = tools.createWebSlingerItem("Diamond", "<#55FFFF>", 25.0, "explorer.tools.web_slinger.diamond");
-        this.netheriteWebSlingerItem = tools.createWebSlingerItem("Netherite", space.qclid.arcanum.util.TextUtil.C_PURPLE, 50.0, "explorer.tools.web_slinger.netherite");
+        this.webSlingerItem = tools.createWebSlingerItem("explorer.tools.web_slinger");
         this.fluteItem = tools.createBeastmastersFlute();
         this.drillItem = tools.createExcavationDrill();
         this.autoSifterItem = tools.createAutoSifter();
@@ -106,9 +102,7 @@ public class ExplorerItems {
         itemMap.put("explorer.armor.depth_strider_flippers", flippersItem);
         itemMap.put("explorer.tools.builders_wand", buildersWandItem);
         itemMap.put("explorer.tools.webber", webberItem);
-        itemMap.put("explorer.tools.web_slinger.iron", ironWebSlingerItem);
-        itemMap.put("explorer.tools.web_slinger.diamond", diamondWebSlingerItem);
-        itemMap.put("explorer.tools.web_slinger.netherite", netheriteWebSlingerItem);
+        itemMap.put("explorer.tools.web_slinger", webSlingerItem);
         itemMap.put("explorer.gadgets.thermal_canteen", canteenItem);
         itemMap.put("explorer.tools.beastmasters_flute", fluteItem);
         itemMap.put("explorer.tools.excavation_drill", drillItem);
@@ -155,8 +149,8 @@ public class ExplorerItems {
         return tools.createWebber();
     }
 
-    public ItemStack createWebSlingerItem(String tier, String color, double range, String itemId) {
-        return tools.createWebSlingerItem(tier, color, range, itemId);
+    public ItemStack createWebSlingerItem(String itemId) {
+        return tools.createWebSlingerItem(itemId);
     }
 
     public ItemStack createThermalCanteen() {

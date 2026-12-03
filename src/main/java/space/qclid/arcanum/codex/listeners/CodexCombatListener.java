@@ -120,40 +120,15 @@ public class CodexCombatListener implements Listener {
             if (loc != null) {
                 org.bukkit.block.Block webBlock = loc.getBlock();
                 if (webBlock.getType() == Material.AIR || webBlock.getType() == Material.CAVE_AIR) {
-                    placeTemporaryWeb(webBlock, 100L); // 5 seconds
+                    placeTemporaryWeb(plugin, webBlock, 100L); // 5 seconds
                 }
             }
             snowball.remove();
             return;
         }
-
-        // 3. Grappling Hooks & Web Slingers
-        if (hasMetadata(snowball, plugin, "grapple_range")) {
-            if (!(snowball.getShooter() instanceof Player player) || !player.isOnline()) return;
-
-            Location hitLoc = event.getHitBlock() != null
-                    ? event.getHitBlock().getLocation().add(0.5, 0.5, 0.5)
-                    : (event.getHitEntity() != null ? event.getHitEntity().getLocation() : null);
-
-            if (hitLoc != null) {
-                org.bukkit.util.Vector vector = hitLoc.toVector().subtract(player.getLocation().toVector());
-                double distance = vector.length();
-                if (distance > 1) {
-                    org.bukkit.util.Vector velocity = vector.normalize().multiply(1.5);
-                    velocity.setY(Math.min(0.8, vector.getY() * 0.1 + 0.55));
-                    player.setVelocity(velocity);
-                    player.playSound(player.getLocation(), Sound.ENTITY_WIND_CHARGE_THROW, 0.8f, 1.3f);
-
-                    if (hasMetadata(snowball, plugin, "web_slinger_projectile")) {
-                        trackLanding(player);
-                    }
-                }
-            }
-            snowball.remove();
-        }
     }
 
-    private void placeTemporaryWeb(org.bukkit.block.Block block, long ticks) {
+    private static void placeTemporaryWeb(JavaPlugin plugin, org.bukkit.block.Block block, long ticks) {
         block.setType(Material.COBWEB);
         setMetadata(block, plugin, "temp_web", true);
 
@@ -163,25 +138,6 @@ public class CodexCombatListener implements Listener {
                 removeMetadata(block, plugin, "temp_web");
             }
         }, ticks);
-    }
-
-    private void trackLanding(Player player) {
-        final UUID uuid = player.getUniqueId();
-        plugin.getServer().getGlobalRegionScheduler().runAtFixedRate(plugin, t -> {
-            Player p = Bukkit.getPlayer(uuid);
-            if (p == null || !p.isOnline()) {
-                t.cancel();
-                return;
-            }
-            if (p.isOnGround()) {
-                t.cancel();
-                org.bukkit.block.Block block = p.getLocation().getBlock();
-                if (block.getType() == Material.AIR || block.getType() == Material.CAVE_AIR) {
-                    placeTemporaryWeb(block, 100L); // 5 seconds
-                    p.getWorld().playSound(p.getLocation(), Sound.BLOCK_COBWEB_PLACE, 1f, 1f);
-                }
-            }
-        }, 1L, 1L);
     }
 
     @EventHandler

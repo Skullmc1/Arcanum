@@ -112,6 +112,23 @@ public final class CodexUtil {
         }
 
         if (reqId == null) {
+            if (!req.hasItemMeta()) {
+                // Plain vanilla requirement: any item of that type counts
+                // (e.g. any colored firework star, not just an empty one).
+                int count = 0;
+                for (ItemStack item : player.getInventory().getContents()) {
+                    if (item != null && item.getType() == req.getType()) {
+                        // Don't let Arcanum custom items stand in for plain vanilla ones
+                        ItemMeta m = item.getItemMeta();
+                        if (m != null && m.getPersistentDataContainer().has(
+                                space.qclid.arcanum.compat.Compat.key("item_id"), PersistentDataType.STRING)) {
+                            continue;
+                        }
+                        count += item.getAmount();
+                    }
+                }
+                return count >= req.getAmount();
+            }
             return player.getInventory().containsAtLeast(req, req.getAmount());
         }
 

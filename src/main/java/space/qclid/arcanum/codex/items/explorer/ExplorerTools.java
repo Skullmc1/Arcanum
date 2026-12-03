@@ -63,11 +63,12 @@ public class ExplorerTools {
             meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, itemId);
             meta.displayName(parse(color + "<bold>" + toSmallCaps(tier + " Grappling Hook")));
             meta.lore(List.of(
-                    MM.deserialize(C_GRAY + toSmallCaps("A visual grappling hook that pulls you.")),
+                    MM.deserialize(C_GRAY + toSmallCaps("Fires a hook to your crosshair and reels you in.")),
+                    MM.deserialize(C_GRAY + toSmallCaps("Grants 5s of feather falling after use.")),
                     MM.deserialize(""),
                     MM.deserialize(C_YELLOW + toSmallCaps("Range") + ": " + C_ORANGE + (int) range + " " + toSmallCaps("blocks")),
                     MM.deserialize(""),
-                    MM.deserialize(C_GRAY + toSmallCaps("Hold in hand and right-click block to use."))
+                    MM.deserialize(C_GRAY + toSmallCaps("Right-click to fire the hook."))
             ));
             meta.addEnchant(org.bukkit.enchantments.Enchantment.UNBREAKING, 1, true);
             meta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ENCHANTS);
@@ -114,20 +115,21 @@ public class ExplorerTools {
         return item;
     }
 
-    public ItemStack createWebSlingerItem(String tier, String color, double range, String itemId) {
+    public ItemStack createWebSlingerItem(String itemId) {
         ItemStack lead = new ItemStack(Material.LEAD);
         ItemMeta meta = lead.getItemMeta();
         if (meta != null) {
             NamespacedKey key = space.qclid.arcanum.compat.Compat.key("item_id");
             meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, itemId);
-            meta.displayName(parse(color + "<bold>" + toSmallCaps(tier + " Web Slinger")));
+            meta.displayName(parse("<#FF3030><bold>" + toSmallCaps("Web Slinger")));
             meta.lore(List.of(
-                    MM.deserialize(C_GRAY + toSmallCaps("A visual grappling hook that pulls you")),
-                    MM.deserialize(C_GRAY + toSmallCaps("and places a cobweb when you land.")),
+                    MM.deserialize(C_GRAY + toSmallCaps("Swing through the air like a spider.")),
                     MM.deserialize(""),
-                    MM.deserialize(C_YELLOW + toSmallCaps("Range") + ": " + C_ORANGE + (int) range + " " + toSmallCaps("blocks")),
+                    MM.deserialize(C_YELLOW + toSmallCaps("Range") + ": " + C_ORANGE + toSmallCaps("Unlimited")),
+                    MM.deserialize(C_YELLOW + toSmallCaps("Cooldown") + ": " + C_ORANGE + toSmallCaps("None")),
                     MM.deserialize(""),
-                    MM.deserialize(C_GRAY + toSmallCaps("Hold in hand and right-click block to use."))
+                    MM.deserialize(C_GRAY + toSmallCaps("Right-click to fire. Recast mid-air")),
+                    MM.deserialize(C_GRAY + toSmallCaps("to keep slinging."))
             ));
             meta.addEnchant(org.bukkit.enchantments.Enchantment.UNBREAKING, 1, true);
             meta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ENCHANTS);

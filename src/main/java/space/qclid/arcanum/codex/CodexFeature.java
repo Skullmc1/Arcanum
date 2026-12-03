@@ -497,7 +497,7 @@ public class CodexFeature {
                 .xpCost(6)
                 .requires(new ItemStack(Material.LEAD, 1))
                 .requires(new ItemStack(Material.TRIPWIRE_HOOK, 2))
-                .description("Grappling hook with a 10-block range.")
+                .description("Grappling hook with a 30-block range.")
                 .craftingStation(explorerItems.heavyForgeItem)
                 .recipe(
                         new ItemStack(Material.IRON_INGOT), new ItemStack(Material.TRIPWIRE_HOOK), new ItemStack(Material.IRON_INGOT),
@@ -514,7 +514,7 @@ public class CodexFeature {
                 .xpCost(12)
                 .requires(explorerItems.ironGrappleItem)
                 .requires(new ItemStack(Material.DIAMOND, 4))
-                .description("Grappling hook with a 25-block range.")
+                .description("Grappling hook with a 45-block range.")
                 .craftingStation(explorerItems.heavyForgeItem)
                 .recipe(
                         new ItemStack(Material.DIAMOND), new ItemStack(Material.TRIPWIRE_HOOK), new ItemStack(Material.DIAMOND),
@@ -531,7 +531,7 @@ public class CodexFeature {
                 .xpCost(20)
                 .requires(explorerItems.diamondGrappleItem)
                 .requires(new ItemStack(Material.NETHERITE_INGOT, 4))
-                .description("Grappling hook with a 50-block range.")
+                .description("Grappling hook with a 60-block range.")
                 .craftingStation(explorerItems.heavyForgeItem)
                 .recipe(
                         new ItemStack(Material.NETHERITE_INGOT), new ItemStack(Material.TRIPWIRE_HOOK), new ItemStack(Material.NETHERITE_INGOT),
@@ -1158,46 +1158,14 @@ public class CodexFeature {
                 .build();
         explorerTools.addItem(webberCodex);
 
-        // 44c. Web Slingers
-        CodexItem ironSlingerCodex = new CodexItem.Builder("explorer.tools.web_slinger.iron")
-                .displayName("Iron Web Slinger")
-                .displayItem(explorerItems.ironWebSlingerItem)
-                .xpCost(10)
-                .requires(explorerItems.ironGrappleItem)
-                .requires(explorerItems.webberItem)
-                .description("Iron Grappling Hook upgraded to place a fall-breaking cobweb where you land.")
-                .craftingStation(arcaneItems.upgradeTableItem)
-                .recipe(
-                        null, explorerItems.webberItem, null,
-                        null, explorerItems.ironGrappleItem, null,
-                        null, null, null
-                )
-                .build();
-        explorerGadgets.addItem(ironSlingerCodex);
-
-        CodexItem diamondSlingerCodex = new CodexItem.Builder("explorer.tools.web_slinger.diamond")
-                .displayName("Diamond Web Slinger")
-                .displayItem(explorerItems.diamondWebSlingerItem)
-                .xpCost(15)
-                .requires(explorerItems.diamondGrappleItem)
-                .requires(explorerItems.webberItem)
-                .description("Diamond Grappling Hook upgraded to place a fall-breaking cobweb where you land.")
-                .craftingStation(arcaneItems.upgradeTableItem)
-                .recipe(
-                        null, explorerItems.webberItem, null,
-                        null, explorerItems.diamondGrappleItem, null,
-                        null, null, null
-                )
-                .build();
-        explorerGadgets.addItem(diamondSlingerCodex);
-
-        CodexItem netheriteSlingerCodex = new CodexItem.Builder("explorer.tools.web_slinger.netherite")
-                .displayName("Netherite Web Slinger")
-                .displayItem(explorerItems.netheriteWebSlingerItem)
-                .xpCost(20)
+        // 44c. Web Slinger
+        CodexItem webSlingerCodex = new CodexItem.Builder("explorer.tools.web_slinger")
+                .displayName("Web Slinger")
+                .displayItem(explorerItems.webSlingerItem)
+                .xpCost(25)
                 .requires(explorerItems.netheriteGrappleItem)
                 .requires(explorerItems.webberItem)
-                .description("Netherite Grappling Hook upgraded to place a fall-breaking cobweb where you land.")
+                .description("Netherite Grappling Hook upgrade: unlimited range, no cooldown, recast while swinging.")
                 .craftingStation(arcaneItems.upgradeTableItem)
                 .recipe(
                         null, explorerItems.webberItem, null,
@@ -1205,7 +1173,7 @@ public class CodexFeature {
                         null, null, null
                 )
                 .build();
-        explorerGadgets.addItem(netheriteSlingerCodex);
+        explorerGadgets.addItem(webSlingerCodex);
 
         // 45. Thermal Canteen
         CodexItem canteen = new CodexItem.Builder("explorer.gadgets.thermal_canteen")
@@ -3071,6 +3039,26 @@ public class CodexFeature {
                     player.sendMessage(MM.deserialize(C_GREEN + toSmallCaps("Spawned a damage test dummy!")));
                     return 1;
                 }).build(), "Spawn a damage test dummy", List.of());
+
+        commands.register(Commands.literal("codexdummyremove")
+                .executes(ctx -> {
+                    var sender = ctx.getSource().getSender();
+                    if (sender instanceof Player p && !p.isOp() && !(p.hasPermission("arcanum.admin") || p.hasPermission("dashboard.admin"))) {
+                        sender.sendMessage(MM.deserialize(C_RED + toSmallCaps("You do not have permission to use this command!")));
+                        return 1;
+                    }
+                    int removed = 0;
+                    for (org.bukkit.World w : org.bukkit.Bukkit.getWorlds()) {
+                        for (Zombie z : w.getEntitiesByClass(Zombie.class)) {
+                            if (space.qclid.arcanum.util.CodexUtil.hasMetadata(z, plugin, "codex_dummy")) {
+                                z.remove();
+                                removed++;
+                            }
+                        }
+                    }
+                    sender.sendMessage(MM.deserialize(C_GREEN + toSmallCaps("Removed " + removed + " test dummies.")));
+                    return 1;
+                }).build(), "Remove all damage test dummies", List.of());
     }
 
     public String getEnchantmentDescription(String effect) {
