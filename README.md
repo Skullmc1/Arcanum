@@ -26,6 +26,7 @@
 - **Multiblock machinery**: Arcana Table, Heavy Forge, Upgrade Table, Block Duplicator, Blood Altar and more.
 - **Death Chest**: your items are kept in a physical chest with a Wither Skeleton Skull where you died.
 - **Quality of life**: linked chest, hats, ping, shared position, MOTD day counter, and halved duration for repeated harmful potion effects.
+- **Skills**: XP-based skills with perks up to level 150. Running (Speed while sprinting) and Mining (faster mining, virtual Fortune, instant ore smelting) are available now, with more to come. Open `/skills` to see your progress.
 - **Auto-updater**: pulls the newest build from GitHub Releases.
 
 <img src="readme%20media/divider.svg" alt="" width="100%">
@@ -61,6 +62,8 @@ Tested on 1.21.1, 1.21.11, 26.1.2 and 26.3.
 | Command | Aliases | Description |
 |---|---|---|
 | `/arcanum toggle \| xyz \| biome \| nether` | `/dashboard`, `/db` | Toggle the HUD or individual parts of it |
+| `/skills` | | Open your skill levels and next perks |
+| `/skills set \| addxp \| reset <player> ...` | | Admin: change a player's skill progress (OP or `arcanum.admin`) |
 | `/arcanum version` | | Show the installed version |
 | `/arcanum update` | | Check GitHub Releases and download the latest version |
 | `/waypoint create \| list \| tp \| delete \| navigate \| share` | `/wp` | Manage your waypoints |
