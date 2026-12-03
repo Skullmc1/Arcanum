@@ -59,25 +59,34 @@ public final class MiningSkill implements Skill {
         return config.mining.nextPerk(level);
     }
 
+    /**
+     * Awards XP for one block broken with a pickaxe; call while the block still has its type.
+     * Arcanum's rune and drill breaks cancel the event and remove blocks themselves, so they call this directly.
+     *
+     * @return false if the break earns nothing, in which case it gets no perks either
+     */
+    public boolean recordBreak(Player player, Block block) {
+        if (!manager.isEnabled(SkillType.MINING) || !manager.canEarn(player)) return false;
+
+        Material type = block.getType();
+        double xp = config.miningXp.getOrDefault(type.name(), 0.0);
+        if (xp <= 0 && !isOre(type)) return false;
+        if (!isPickaxe(player.getInventory().getItemInMainHand().getType())) return false;
+
+        // A block the player placed earns nothing and gets no perks.
+        if (tracker.consumeIfPlaced(block)) return false;
+
+        manager.addXp(player, SkillType.MINING, xp);
+        return true;
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
-        if (!manager.isEnabled(SkillType.MINING) || !manager.canEarn(player)) return;
-
         Block block = event.getBlock();
-        Material type = block.getType();
-        double xp = config.miningXp.getOrDefault(type.name(), 0.0);
-        boolean ore = isOre(type);
-        if (xp <= 0 && !ore) return;
+        if (!recordBreak(player, block) || !isOre(block.getType())) return;
 
         ItemStack tool = player.getInventory().getItemInMainHand();
-        if (!isPickaxe(tool.getType())) return;
-
-        // A block the player placed earns nothing and gets no perks.
-        if (tracker.consumeIfPlaced(block)) return;
-
-        manager.addXp(player, SkillType.MINING, xp);
-        if (!ore) return;
         if (tool.containsEnchantment(Enchantment.SILK_TOUCH)) return;
         // Another handler (smelt/telekinesis runes) already replaced the drops: adding ours would duplicate them.
         if (!event.isDropItems()) return;

@@ -50,6 +50,7 @@ public class ArcanumPlugin extends JavaPlugin {
         DeathInventoryFeature deathInventoryFeature = new DeathInventoryFeature(this, dataManager);
         NewGadgetsFeature    newGadgetsFeature      = new NewGadgetsFeature(this);
         this.codexFeature = new CodexFeature(this, dataManager, newGadgetsFeature);
+        codexFeature.setToolBreakHook(skillsFeature::onToolBreak);
 
         // passive listeners (no commands)
         new ServerPingFeature(this);

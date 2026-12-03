@@ -50,6 +50,13 @@ import static space.qclid.arcanum.util.CodexUtil.*;
 
 public class CodexInteractionListener implements Listener {
 
+    private java.util.function.BiConsumer<Player, Block> toolBreakHook = (player, block) -> {};
+
+    /** Told about each block a rune or drill is about to remove itself. */
+    public void setToolBreakHook(java.util.function.BiConsumer<Player, Block> hook) {
+        this.toolBreakHook = hook;
+    }
+
     private final JavaPlugin plugin;
     private final DataManager dataManager;
     private final CodexManager manager;
@@ -1197,6 +1204,8 @@ public class CodexInteractionListener implements Listener {
 
     @EventHandler
     public void onBlockBreak(BlockBreakEvent event) {
+        // Remember whether someone else (e.g. protection) already cancelled: those breaks must not count.
+        boolean alreadyCancelled = event.isCancelled();
         Player player = event.getPlayer();
         ItemStack item = player.getInventory().getItemInMainHand();
 
@@ -1270,6 +1279,7 @@ public class CodexInteractionListener implements Listener {
             for (Block ore : ores) {
                 if (ore.getType() == oreType) {
                     java.util.Collection<ItemStack> oreDrops = ore.getDrops(item, player);
+                    if (!alreadyCancelled) toolBreakHook.accept(player, ore);
                     ore.setType(Material.AIR);
                     damageTool(player, item, 1);
                     
@@ -1292,6 +1302,7 @@ public class CodexInteractionListener implements Listener {
         if (hasSmelt || hasTele) {
             event.setCancelled(true);
             java.util.Collection<ItemStack> drops = block.getDrops(item, player);
+            if (!alreadyCancelled) toolBreakHook.accept(player, block);
             block.setType(Material.AIR);
             damageTool(player, item, 1);
 
@@ -1349,6 +1360,7 @@ public class CodexInteractionListener implements Listener {
 
             for (Block b : toBreak) {
                 java.util.Collection<ItemStack> drillDrops = b.getDrops(item, player);
+                if (!alreadyCancelled) toolBreakHook.accept(player, b);
                 b.setType(Material.AIR);
                 damageTool(player, item, 1);
 

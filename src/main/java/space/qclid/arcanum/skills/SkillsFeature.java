@@ -8,6 +8,7 @@ import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
 import org.bukkit.Bukkit;
+import org.bukkit.block.Block;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -30,6 +31,7 @@ public final class SkillsFeature {
     private final JavaPlugin plugin;
     private final SkillManager manager;
     private final ToolSpeedService toolSpeed;
+    private final MiningSkill mining;
     private final List<Skill> skills = new ArrayList<>();
 
     public SkillsFeature(JavaPlugin plugin) {
@@ -45,7 +47,8 @@ public final class SkillsFeature {
         this.toolSpeed = new ToolSpeedService(manager);
 
         skills.add(new RunningSkill(manager, config));
-        skills.add(new MiningSkill(manager, config, tracker));
+        this.mining = new MiningSkill(manager, config, tracker);
+        skills.add(mining);
         toolSpeed.register(SkillType.MINING, MiningSkill::isPickaxe, config.mining::breakSpeedBonus);
 
         var pm = plugin.getServer().getPluginManager();
@@ -59,6 +62,11 @@ public final class SkillsFeature {
 
     /** XP popup text for the action bar, or null. */
     public String popupFor(UUID id) { return manager.popupFor(id); }
+
+    /** A block a rune or drill is about to remove itself (no un-cancelled break event reaches the skills). */
+    public void onToolBreak(Player player, Block block) {
+        mining.recordBreak(player, block);
+    }
 
     /** Starts the 5-tick sampler and the 5-minute autosave. */
     public void start() {
