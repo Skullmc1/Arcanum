@@ -17,6 +17,10 @@ xp:
   archery-per-hit: 10            # arrow hits on living non-player mobs (not armor stands or training dummies)
   archery-per-10-blocks: 1       # extra XP per 10 blocks of distance
   archery-distance-max: 10       # cap on the distance bonus
+  excavation-per-block: 2        # natural dirt, grass, sand, gravel, clay, soul sand/soil and mud dug with a shovel
+  fishing-fish: 40
+  fishing-junk: 10
+  fishing-treasure: 120
   mining:             # XP per block, keyed by Material name
     STONE: 1
     DEEPSLATE: 1
@@ -90,3 +94,23 @@ perks:
     recover-chance: 0.2      # arrow returned to you when it hits a mob
     free-shot-level: 150
     free-shot-chance: 0.1    # the shot costs no arrow
+  excavation:
+    efficiency-every: 25
+    max-efficiency: 6
+    bonus-drop-level: 50
+    bonus-drop-chance: 0.2   # gravel, sand and clay
+    area-3x3-level: 100      # hold sneak to dig a single block
+    area-5x5-level: 150
+  fishing:
+    bite-1-level: 25
+    bite-1-faster: 0.10      # fish bite 10% sooner
+    bite-2-level: 75
+    bite-2-faster: 0.20
+    bite-3-level: 125
+    bite-3-faster: 0.30
+    treasure-1-level: 50
+    treasure-1-chance: 0.05  # a catch is turned into treasure
+    treasure-2-level: 100
+    treasure-2-chance: 0.10
+    second-catch-level: 150
+    second-catch-chance: 0.2 # a copy of the catch goes into your inventory

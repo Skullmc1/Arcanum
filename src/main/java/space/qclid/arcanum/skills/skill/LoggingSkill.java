@@ -112,7 +112,7 @@ public final class LoggingSkill implements Skill {
 
         for (Pos p : tree.subList(1, tree.size())) {
             ItemStack tool = player.getInventory().getItemInMainHand();
-            if (!isAxe(tool.getType()) || !safeToDamage(tool)) break;
+            if (!isAxe(tool.getType()) || !space.qclid.arcanum.skills.ToolWear.canTakeOneMore(tool)) break;
             Block log = world.getBlockAt(p.x(), p.y(), p.z());
             Material logType = log.getType();
             if (!family.equals(LogFamily.of(logType.name()))) continue;
@@ -131,13 +131,6 @@ public final class LoggingSkill implements Skill {
     private static boolean isNaturalLeaf(Block block) {
         if (!LogFamily.isLeafLike(block.getType().name())) return false;
         return !(block.getBlockData() instanceof Leaves leaves) || !leaves.isPersistent();
-    }
-
-    /** One more point of damage is safe, keeping a point for the game's own damage for the log being cut. */
-    private static boolean safeToDamage(ItemStack tool) {
-        ItemMeta meta = tool.getItemMeta();
-        if (meta == null || meta.isUnbreakable() || !(meta instanceof Damageable d)) return true;
-        return LogFamily.safeToDamage(d.getDamage(), tool.getType().getMaxDurability(), 1);
     }
 
     private static void maybeBonusLog(Location at, Material type, double chance) {

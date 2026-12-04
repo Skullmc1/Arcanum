@@ -2,7 +2,9 @@ package space.qclid.arcanum.skills;
 
 import org.bukkit.configuration.ConfigurationSection;
 import space.qclid.arcanum.skills.perk.ArcheryPerks;
+import space.qclid.arcanum.skills.perk.ExcavationPerks;
 import space.qclid.arcanum.skills.perk.FarmingPerks;
+import space.qclid.arcanum.skills.perk.FishingPerks;
 import space.qclid.arcanum.skills.perk.MonsterHuntingPerks;
 import space.qclid.arcanum.skills.perk.LoggingPerks;
 import space.qclid.arcanum.skills.perk.MiningPerks;
@@ -41,6 +43,12 @@ public final class SkillsConfig {
     public final double archeryXpPer10Blocks;
     public final double archeryXpDistanceMax;
     public final ArcheryPerks archery;
+    public final double excavationXpPerBlock;
+    public final ExcavationPerks excavation;
+    public final double fishingXpFish;
+    public final double fishingXpJunk;
+    public final double fishingXpTreasure;
+    public final FishingPerks fishing;
     public final Set<String> disabledWorlds;
     public final Set<SkillType> disabledSkills;
 
@@ -50,6 +58,8 @@ public final class SkillsConfig {
                          double farmingXpPerCrop, double farmingXpPerBreed, FarmingPerks farming,
                          double monsterXpPerHealth, MonsterHuntingPerks monsterHunting,
                          double archeryXpPerHit, double archeryXpPer10Blocks, double archeryXpDistanceMax, ArcheryPerks archery,
+                         double excavationXpPerBlock, ExcavationPerks excavation,
+                         double fishingXpFish, double fishingXpJunk, double fishingXpTreasure, FishingPerks fishing,
                          Set<String> disabledWorlds, Set<SkillType> disabledSkills) {
         this.curveA = curveA;
         this.curveP = curveP;
@@ -71,6 +81,12 @@ public final class SkillsConfig {
         this.archeryXpPer10Blocks = archeryXpPer10Blocks;
         this.archeryXpDistanceMax = archeryXpDistanceMax;
         this.archery = archery;
+        this.excavationXpPerBlock = excavationXpPerBlock;
+        this.excavation = excavation;
+        this.fishingXpFish = fishingXpFish;
+        this.fishingXpJunk = fishingXpJunk;
+        this.fishingXpTreasure = fishingXpTreasure;
+        this.fishing = fishing;
         this.disabledWorlds = disabledWorlds;
         this.disabledSkills = disabledSkills;
     }
@@ -153,6 +169,34 @@ public final class SkillsConfig {
                 s.getDouble("perks.archery.recover-chance", 0.2),
                 s.getInt("perks.archery.free-shot-level", 150),
                 s.getDouble("perks.archery.free-shot-chance", 0.1)),
+            Math.max(0.0, s.getDouble("xp.excavation-per-block", 2.0)),
+            new ExcavationPerks(
+                s.getInt("perks.excavation.efficiency-every", 25),
+                s.getInt("perks.excavation.max-efficiency", 6),
+                s.getInt("perks.excavation.bonus-drop-level", 50),
+                s.getDouble("perks.excavation.bonus-drop-chance", 0.2),
+                s.getInt("perks.excavation.area-3x3-level", 100),
+                s.getInt("perks.excavation.area-5x5-level", 150)),
+            Math.max(0.0, s.getDouble("xp.fishing-fish", 40.0)),
+            Math.max(0.0, s.getDouble("xp.fishing-junk", 10.0)),
+            Math.max(0.0, s.getDouble("xp.fishing-treasure", 120.0)),
+            new FishingPerks(
+                new int[]{
+                    s.getInt("perks.fishing.bite-1-level", 25),
+                    s.getInt("perks.fishing.bite-2-level", 75),
+                    s.getInt("perks.fishing.bite-3-level", 125)},
+                new double[]{
+                    s.getDouble("perks.fishing.bite-1-faster", 0.10),
+                    s.getDouble("perks.fishing.bite-2-faster", 0.20),
+                    s.getDouble("perks.fishing.bite-3-faster", 0.30)},
+                new int[]{
+                    s.getInt("perks.fishing.treasure-1-level", 50),
+                    s.getInt("perks.fishing.treasure-2-level", 100)},
+                new double[]{
+                    s.getDouble("perks.fishing.treasure-1-chance", 0.05),
+                    s.getDouble("perks.fishing.treasure-2-chance", 0.10)},
+                s.getInt("perks.fishing.second-catch-level", 150),
+                s.getDouble("perks.fishing.second-catch-chance", 0.2)),
             new HashSet<>(s.getStringList("disabled-worlds")),
             disabled);
     }

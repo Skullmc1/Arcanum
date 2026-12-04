@@ -16,7 +16,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 import space.qclid.arcanum.skills.gui.SkillsGui;
 import space.qclid.arcanum.skills.gui.SkillsGuiListener;
 import space.qclid.arcanum.skills.skill.ArcherySkill;
+import space.qclid.arcanum.skills.skill.ExcavationSkill;
 import space.qclid.arcanum.skills.skill.FarmingSkill;
+import space.qclid.arcanum.skills.skill.FishingSkill;
 import space.qclid.arcanum.skills.skill.MonsterHuntingSkill;
 import space.qclid.arcanum.skills.skill.LoggingSkill;
 import space.qclid.arcanum.skills.skill.MiningSkill;
@@ -37,6 +39,7 @@ public final class SkillsFeature {
     private final ToolSpeedService toolSpeed;
     private final MiningSkill mining;
     private final LoggingSkill logging;
+    private final ExcavationSkill excavation;
     private final PlacedBlockTracker tracker = new PlacedBlockTracker();
     private final List<Skill> skills = new ArrayList<>();
 
@@ -58,9 +61,13 @@ public final class SkillsFeature {
         skills.add(logging);
         skills.add(new FarmingSkill(manager, config, tracker));
         skills.add(new MonsterHuntingSkill(manager, config));
+        skills.add(new FishingSkill(manager, config));
+        this.excavation = new ExcavationSkill(manager, config, tracker);
+        skills.add(excavation);
         skills.add(new ArcherySkill(manager, config));
         toolSpeed.register(SkillType.MINING, MiningSkill::isPickaxe, config.mining::breakSpeedBonus);
         toolSpeed.register(SkillType.LOGGING, LoggingSkill::isAxe, config.logging::breakSpeedBonus);
+        toolSpeed.register(SkillType.EXCAVATION, ExcavationSkill::isShovel, config.excavation::breakSpeedBonus);
 
         var pm = plugin.getServer().getPluginManager();
         pm.registerEvents(tracker, plugin);
@@ -79,6 +86,7 @@ public final class SkillsFeature {
         var tool = player.getInventory().getItemInMainHand().getType();
         if (MiningSkill.isPickaxe(tool)) mining.recordBreak(player, block);
         else if (LoggingSkill.isAxe(tool)) logging.recordBreak(player, block);
+        else if (ExcavationSkill.isShovel(tool)) excavation.recordBreak(player, block);
     }
 
     /** A block a wand or gadget placed for a player (no place event is fired for it). */
